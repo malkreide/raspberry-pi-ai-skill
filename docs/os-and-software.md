@@ -54,11 +54,21 @@ vermutet wird. Die Konfigurationsfläche im Detail: `configuration.md`.
 
 | Edition | Inhalt | Wofür |
 |---------|--------|-------|
-| **Raspberry Pi OS** | Desktop + Basissoftware (Chromium, Firefox, VLC, Thonny) | Standardempfehlung |
-| **Raspberry Pi OS Full** | zusätzlich LibreOffice, KiCad, Scratch u.a. | Unterricht, Arbeitsplatz |
+| **Raspberry Pi OS** | Desktop + Basissoftware (VLC, Thonny); **seit Ende November 2026 ohne Browser** | Standardempfehlung |
+| **Raspberry Pi OS Full** | zusätzlich Chromium, Firefox, LibreOffice, KiCad, Scratch u.a. | Unterricht, Arbeitsplatz |
 | **Raspberry Pi OS Lite** | nur Kommandozeile | **Headless, Embedded, ältere Modelle** |
 
 Speicherbedarf je Edition: siehe `setup-provisioning.md`.
+
+> ⚠️ **Kiosk- und Dashboard-Projekte brauchen jetzt einen Installationsschritt.** Das
+> Standardabbild enthält weder Chromium noch Firefox; der Einrichtungsassistent bietet die
+> Installation nur an. In Skripten und im `plan.md` den Browser ausdrücklich per `apt`
+> installieren.
+
+> ℹ️ **Die Abbilder werden seit Dezember 2026 täglich neu gebaut.** Zwei Karten aus
+> verschiedenen Wochen sind also nicht identisch. Für Klassensätze und Serien **ein**
+> heruntergeladenes Abbild archivieren und für alle Geräte verwenden.
+> ([Ankündigung](https://www.raspberrypi.com/news/a-new-approach-to-raspberry-pi-os-releases/))
 
 ### 64-Bit oder 32-Bit
 
@@ -83,6 +93,11 @@ sudo apt full-upgrade
 > ausdrücklich: Raspberry Pi OS ändert Paketabhängigkeiten häufiger als Debian.
 > `apt upgrade` lässt Pakete zurück, deren Aktualisierung neue Abhängigkeiten oder
 > Entfernungen erfordert – genau die, die bei einem Pi-OS-Update oft anfallen.
+
+➜ **Rhythmus:** Raspberry Pi empfiehlt inzwischen, Updates **täglich** einzuspielen,
+mindestens aber **wöchentlich**, weil Schwachstellen schneller ausgenutzt werden. Für
+Feldgeräte heisst das: Updateweg und Rückfall (`config-txt.md`, A/B-Boot) von Anfang an
+einplanen. ([Doku](https://www.raspberrypi.com/documentation/computers/os.html#update-software))
 
 ### Vor dem Update: Platz prüfen
 

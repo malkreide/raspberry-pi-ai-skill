@@ -47,6 +47,22 @@ sudo systemctl status ollama
 | `gemma2:2b` | 2B | ~2 GB | ~8 tok/s | Schnellste Option |
 | `qwen2.5:3b` | 3B | ~2.5 GB | ~6 tok/s | Mehrsprachig |
 
+> ➜ **Alternative zu Ollama: LiteRT-LM mit Gemma 4 E2B.** Auf dem 8-GB-Pi 5 misst Raspberry
+> Pi **9 Tokens/s bei nur 1,4 GB Spitzenspeicher** (CPU, vier Threads, 1024 Prefill- und 256
+> Decode-Tokens). llama.cpp brauchte für dasselbe Modell 4,4 GB und blieb langsamer – wie
+> viel, ist offen: Der Artikel nennt 4 Tokens/s im Haupttext, 7 im Anhang. Lohnt sich, wenn
+> der RAM knapp ist oder eine Kamera-Pipeline mitläuft.
+>
+> ```bash
+> pip install litert-cli        # im venv; Modellbezug braucht ein Hugging-Face-Token
+> litert lm run --from-huggingface-repo=litert-community/gemma-4-E2B-it-litert-lm \
+>   gemma-4-E2B-it.litertlm --prompt="..."
+> ```
+>
+> Unterstützung für Hailo-Beschleuniger ist erst angekündigt. Die Pi-GPU war in den
+> dortigen Vision-Messungen durchwegs **langsamer** als die CPU. Quelle:
+> [Raspberry Pi, 11.8.2026](https://www.raspberrypi.com/news/mastering-edge-ai-on-raspberry-pi-with-litert-and-gemma/).
+
 **Raspberry Pi 5 (16 GB):**
 
 Die 16-GB-Variante (Product Brief RP-008348-DS) hebt die RAM-Grenze auf – der limitierende
@@ -210,7 +226,7 @@ auf Computer Vision.
 |------|------------------|---------|-----------|-------|
 | **Hailo-8L** | **13 TOPS** | AI Kit, AI HAT+ 13 TOPS | ~70 USD | Einzelnes Modell (z.B. nur Objekterkennung); Einstieg, Bildung |
 | **Hailo-8** | **26 TOPS** | AI HAT+ 26 TOPS | ~110 USD | **Mehrere Modelle parallel** (Erkennung + Pose + Tracking) auf hochauflösenden Strömen |
-| **Hailo-10H** | **40 TOPS (INT4)** | AI HAT+ 2 | – | Zusätzlich Sprachmodelle (`hailo.md`) |
+| **Hailo-10H** | **40 TOPS (INT4)** | AI HAT+ 2 | $200 Liste | Zusätzlich Sprachmodelle (`hailo.md`) |
 
 > 🔴 **Die 40 TOPS des Hailo-10H gelten bei INT4, nicht bei INT8.** Die 13 und 26 TOPS der
 > Hailo-8-Familie sind INT8-Werte. Wer die drei Zahlen nebeneinanderstellt, vergleicht
@@ -935,5 +951,5 @@ while True:
 - [Pre-trained Models](https://tfhub.dev/s?deployment-format=lite)
 
 ### Benchmarks
-- [Raspberry Pi AI Benchmarks](https://github.com/raspberrypi/picamera2/tree/main/examples)
+- [Picamera2-Beispiele, inkl. IMX500](https://github.com/raspberrypi/picamera2-examples) – früher im Hauptrepository `picamera2`
 - [Hailo Performance Tests](https://community.hailo.ai/)

@@ -728,6 +728,9 @@ rpicam-hello --tuning-file /usr/share/libcamera/ipa/rpi/pisp/imx219_noir.json
 rpicam-hello --tuning-file /usr/share/libcamera/ipa/rpi/vc4/imx219_noir.json
 ```
 
+⚠️ Gilt für das Camera Module 2 **bis Oktober 2026**. Neuere Module haben den Sensor IMX355
+(`rpicam-hello --list-cameras`), siehe `camera.md`.
+
 > 🔴 **Nicht `awb_auto_is_greyworld=1` in `config.txt`.** Diese Option stammt aus dem
 > Legacy-Kamera-Stack; **`rpicam-apps` kann den Weissabgleich nicht in den Greyworld-Modus
 > versetzen**. Zeilen aus älteren Anleitungen bleiben hier wirkungslos.

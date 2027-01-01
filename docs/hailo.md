@@ -35,7 +35,8 @@ Modell zu einem Projekt passen; hier steht, **wie** es aufgesetzt wird.
 > des Pi. Daraus folgt eine Beschaffungsregel, die dem Reflex widerspricht:
 > **Für GenAI ist das AI HAT+ 2 an einem 4-GB-Pi 5 die bessere Wahl als ein 16-GB-Pi 5
 > ohne HAT** – der grosse Pi kauft CPU-Inferenz, der HAT kauft NPU-Inferenz mit eigenem
-> Speicher.
+> Speicher. Seit den Preiserhöhungen 2026 ist er auch günstiger: laut Liste $110 + $200
+> gegen $385 (Stand November 2026).
 
 > ⚠️ **Kühlung: Heatsink *und* Active Cooler.** Dem AI HAT+ 2 liegt ein eigener Kühlkörper
 > für den Hailo-10H bei – er ersetzt **nicht** die Kühlung des Pi. Beide sind nötig; die
@@ -228,7 +229,7 @@ gibt die Ergebnisse als **Text** aus statt sie zu zeichnen.
 > reine Objekterkennung – ein Hinweis darauf, dass nicht jede Stage bei voller Bildrate
 > läuft.
 
-**Weiterführend:** Hailos eigene Beispiele im Repository `hailo-rpi5-examples`, der
+**Weiterführend:** Hailos eigene Beispiele im Repository `hailo-apps`, der
 **Hailo Model Explorer** als Modell-Zoo.
 
 ---
@@ -412,8 +413,7 @@ vcgencmd measure_temp && vcgencmd get_throttled
 ## Weitere Ressourcen
 
 - [AI software](https://www.raspberrypi.com/documentation/computers/ai.html)
-- [`hailo-rpi5-examples`](https://github.com/hailo-ai/hailo-rpi5-examples) – Beispiele von Hailo
-- [`hailo-apps`](https://github.com/hailo-ai/hailo-apps) – VLMs und weitere GenAI-Aufgaben
+- [`hailo-apps`](https://github.com/hailo-ai/hailo-apps) – Beispiele von Hailo, inklusive VLMs und weiterer GenAI-Aufgaben. Ersetzt `hailo-rpi5-examples`, das Hailo selbst als **veraltet** kennzeichnet
 - [Hailo Model Explorer](https://hailo.ai/products/hailo-software/model-explorer/) – Modell-Zoo
 - [Open WebUI](https://docs.openwebui.com/) – Schnellstart
 - `edge-ai.md` – Auswahl zwischen NPU, CPU-Inferenz und TFLite, Modellempfehlungen

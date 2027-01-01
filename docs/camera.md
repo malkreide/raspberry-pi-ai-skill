@@ -57,7 +57,7 @@ Bildsignalprozessor (ISP) ansteuert und eine C++-Schnittstelle bereitstellt. Sie
 ein Raspberry-Pi-eigener Pipeline-Handler mit den Bildverarbeitungsalgorithmen (AEC/AGC,
 AWB, Objektivschattierung).
 
-**Unterstützte Sensoren:** offiziell OV5647 (V1), IMX219 (V2), IMX708 (V3), IMX477 (HQ),
+**Unterstützte Sensoren:** offiziell OV5647 (V1), IMX219 oder IMX355 (V2), IMX708 (V3), IMX477 (HQ),
 IMX500 (AI), IMX296 (GS); von Drittanbietern IMX290, IMX327, IMX378, IMX519, OV9281.
 
 ---
@@ -311,13 +311,26 @@ erzwungen werden soll:
 | Modul | `config.txt` |
 |-------|--------------|
 | V1 (OV5647) | `dtoverlay=ov5647` |
-| V2 (IMX219) | `dtoverlay=imx219` |
+| V2 bis Oktober 2026 (IMX219) | `dtoverlay=imx219` |
+| V2 ab November 2026 (IMX355) | `dtoverlay=imx355` |
 | HQ (IMX477) | `dtoverlay=imx477` |
 | GS (IMX296) | `dtoverlay=imx296` |
 | Camera Module 3 (IMX708) | `dtoverlay=imx708` |
 | IMX290 / IMX327 | `dtoverlay=imx290,clock-frequency=74250000` **oder** `37125000` |
 | IMX378 | `dtoverlay=imx378` |
 | OV9281 | `dtoverlay=ov9281` |
+
+> 🔴 **Das Camera Module 2 hat einen neuen Sensor.** Ab November 2026 gefertigte Module
+> tragen den **IMX355** statt des IMX219; bis etwa Januar 2027 sind beide im Handel. Ein fest
+> eingetragenes `dtoverlay=imx219` findet das neue Modul nicht.
+>
+> - **Erkennen:** Aufdruck `IMX355` auf der Platine oder `rpicam-hello --list-cameras`
+> - **Voraussetzung:** libcamera ab September 2026, also `sudo apt full-upgrade` und Neustart
+> - **Nachbestellte Module in einer Serie:** Modi und Farbabstimmung unterscheiden sich –
+>   Overlay, Modus und Tuning-Datei nicht fest auf den IMX219 verdrahten
+>
+> Quellen: [Dokumentation](https://www.raspberrypi.com/documentation/accessories/camera-module-2.html),
+> [PCN 62](https://www.mouser.com/PCN/Raspberry_Pi_RP_010498_PC_2_PCN_62___Raspberry_Pi_Camera_Module_2.pdf).
 
 > 🔴 **Ein explizites `dtoverlay` wirkt nur mit `camera_auto_detect=0`.** Wer die
 > Overlay-Zeile einträgt und die Automatik stehen lässt, wundert sich, warum sich nichts
@@ -360,6 +373,10 @@ rpicam-hello --tuning-file /usr/share/libcamera/ipa/rpi/pisp/imx219_noir.json
 # Pi 4 und älter
 rpicam-hello --tuning-file /usr/share/libcamera/ipa/rpi/vc4/imx219_noir.json
 ```
+
+> ⚠️ **`imx219_noir.json` passt nur zum IMX219.** Für den IMX355 liefert `libcamera` bisher
+> `imx355.json`, aber **keine** NoIR-Variante (Quelltext geprüft am 1.1.2027). Vor dem Einsatz
+> eines neuen NoIR-Moduls nachsehen, was unter `/usr/share/libcamera/ipa/rpi/` liegt.
 
 > ⚠️ **Der Pfad unterscheidet sich nach Modell:** `pisp/` ab Pi 5, `vc4/` davor. Eine aus
 > einer Anleitung übernommene Zeile schlägt auf dem jeweils anderen Modell fehl.
@@ -843,8 +860,9 @@ Aus `raspicam` entfallen ersatzlos oder mit anderem Weg:
 
 ## Weitere Ressourcen
 
-- [Camera software](https://www.raspberrypi.com/documentation/computers/camera_software.html)
-- [Picamera2-Handbuch](https://github.com/raspberrypi/picamera2)
+- [Camera software](https://www.raspberrypi.com/documentation/accessories/camera-software.html)
+- [Picamera2-Handbuch](https://pip.raspberrypi.com/documents/RP-008156-DS)
+- [Picamera2-Beispiele](https://github.com/raspberrypi/picamera2-examples) – **eigenes Repository**; im Hauptrepository liegen sie nicht mehr
 - [rpicam-apps](https://github.com/raspberrypi/rpicam-apps) – Quelltext, Beispiel-JSONs unter `assets/`
 - [Tuning guide für Raspberry-Pi-Kameras und libcamera](https://datasheets.raspberrypi.com/camera/raspberry-pi-camera-guide.pdf)
 - `edge-ai.md` – Hailo, Ollama, TFLite und die Modellauswahl

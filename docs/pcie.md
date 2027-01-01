@@ -187,10 +187,10 @@ Relevant für PCIe-Zusatzplatinen, weil sie bestimmen, welche Rails anliegen:
 | **SLEEP** | Einige Rails aus (u.a. CPU-Kern), Linux in Suspend-to-RAM. Power-Button weckt via PMIC nach ACTIVE |
 | **ACTIVE** | Alle Rails aktiv, System läuft |
 
-⚠️ **SLEEP ist auf dem Raspberry Pi 5 laut Dokument ungetestet und nicht unterstützt.**
-Für batteriebetriebene Projekte deshalb nicht mit Suspend-to-RAM planen – stattdessen
-STANDBY per EEPROM konfigurieren oder das System sauber herunterfahren und über den
-Power-Button bzw. die RTC-Weckfunktion starten.
+⚠️ **SLEEP (Suspend-to-RAM) gibt es seit Dezember 2026 als Vorabversion** für Pi 5, 500, 500+
+und CM5. Das PCIe-Dokument nennt den Zustand noch ungetestet und nicht unterstützt. Für
+Produktivgeräte deshalb weiterhin STANDBY per EEPROM und Wecken über Power-Button oder RTC
+einplanen. Voraussetzungen, Weckquellen und Messwerte: `configuration.md`.
 
 ➜ Wichtig für Dauerbetrieb: Nach `sudo halt` bleiben im Standardfall **alle Rails aktiv**
 (WARM-STANDBY). Wer erwartet, dass der Pi danach «stromlos» ist, misst trotzdem

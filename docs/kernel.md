@@ -154,13 +154,21 @@ Variable `KERNEL` bestimmt später nur den Dateinamen beim Installieren.
 |---------|---------|
 | 1, CM1, Zero, Zero W | `KERNEL=kernel`<br>`make bcmrpi_defconfig` |
 | 2, 3, 3+, CM3, CM3+, Zero 2 W | `KERNEL=kernel7`<br>`make bcm2709_defconfig` |
-| 4, 400, CM4, CM4S | `KERNEL=kernel7l`<br>`make bcm2711_defconfig` |
+| 4, 400, CM4, CM4S – **nur Kernel vor 6.18** | `KERNEL=kernel7l`<br>`make bcm2711_defconfig` |
 
 > 🔴 **Die 32-Bit-Ausgabe von Raspberry Pi OS läuft auf den 4er-Modellen mit einem
-> 64-Bit-Kernel** und lediglich einem 32-Bit-Userland. Für einen echten 32-Bit-Kernel
+> 64-Bit-Kernel** und lediglich einem 32-Bit-Userland. **Ab Kernel 6.18 werden 32-Bit-Kernel
+> auf BCM2711 (Pi 4, 400, CM4, CM4S) nicht mehr unterstützt** – dort den 64-Bit-Build
+> `kernel8` nehmen; das 32-Bit-Userland läuft damit weiter. Nur für **ältere** Kernel gilt:
+> Für einen echten 32-Bit-Kernel
 > braucht es **beides**: `ARCH=arm` beim Bauen **und** `arm_64bit=0` in `config.txt`. Wer
 > nur eines von beiden setzt, bekommt entweder einen Kernel, der nicht gebootet wird, oder
 > einen Build, der die falsche Architektur erzeugt.
+
+> 🔴 **`kernel8` auf dem Pi 5 gebaut, aber der alte Kernel startet?** Auf Pi 5, 500, 500+ und
+> CM5 zieht die Firmware `kernel_2712.img` immer vor, und Raspberry Pi OS liefert diese Datei
+> mit. Ein eigener `kernel8`-Build (4K statt 16K Page Size) läuft dort nur mit
+> `kernel=kernel8.img` in `config.txt`.
 
 ➜ Die passenden Kernel-Dateinamen und ihre Zuordnung stehen auch in `config-txt.md`.
 
@@ -169,8 +177,11 @@ Variable `KERNEL` bestimmt später nur den Dateinamen beim Installieren.
 In `.config`:
 
 ```
-CONFIG_LOCALVERSION="-v7l-MY_CUSTOM_KERNEL"
+CONFIG_LOCALVERSION="-v8-MY_CUSTOM_KERNEL"
 ```
+
+Das Präfix des jeweiligen `defconfig` stehen lassen und nur anhängen: `-v8`
+(`bcm2711_defconfig`, 64 Bit), `-v8-16k` (`bcm2712_defconfig`), `-v7` (`bcm2709_defconfig`).
 
 Auch erreichbar über `menuconfig` → *General setup* → *Local version – append to kernel
 release*.
@@ -235,8 +246,8 @@ KERNEL=kernel_2712
 make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- bcm2712_defconfig
 make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- Image modules dtbs
 
-# 32 Bit
-make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- bcm2711_defconfig
+# 32 Bit, z.B. Pi 3 (auf Pi 4/400/CM4 nur mit Kernel vor 6.18)
+make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- bcm2709_defconfig
 make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- zImage modules dtbs
 ```
 
@@ -315,6 +326,15 @@ Namen** ablegen und in `config.txt` auswählen:
 ```ini
 kernel=kernel-myconfig.img
 ```
+
+> 🔴 **Der neue Name gilt auch für das initramfs.** Mit `auto_initramfs=1` leitet die Firmware
+> den Dateinamen vom Kernel ab: `kernel-myconfig.img` → `initramfs-myconfig`. Fehlt diese
+> Datei, muss das initramfs ausdrücklich genannt werden – **ohne `=`**:
+> `initramfs <datei> followkernel`. Ein initramfs des Systemkernels enthält dessen Module; sie
+> passen voraussichtlich nicht zum Eigenbau und werden dann nicht geladen. Den Bau eigener
+> initramfs-Dateien unterstützt Raspberry Pi nicht offiziell.
+
+Nach dem Neustart mit `uname -r` prüfen, ob die eigene `LOCALVERSION` erscheint.
 
 ➜ **Zusammen mit einem eigenen `LOCALVERSION` ergibt das ein System, aus dem man wieder
 herauskommt:** Bootet der eigene Kernel nicht, genügt es, die eine Zeile in `config.txt`
