@@ -51,6 +51,10 @@ Vor jeder Implementierung klären:
 | 8 GB | Ollama bis ~4B, mehrere AI-Prozesse |
 | 16 GB | 7B/8B-Modelle, Vision **und** LLM gleichzeitig ohne Swap |
 
+Listenpreise Stand November 2026: 1 GB $45, 2 GB $77.50, 4 GB $110, 8 GB $175, **16 GB $385**.
+Ältere Preisangaben sind überholt. Für LLMs zuerst **4 GB + AI HAT+ 2** ($310) gegen 16 GB
+rechnen; vor der Beschaffung immer den Tagespreis prüfen (`component-catalog.md`).
+
 ### 2. Pre-Flight Check
 
 Vor Projektstart die Checkliste durchlaufen (Difficulty-Level bestimmt Umfang). Details in `/mnt/skills/user/raspberry-pi-ai/references/debugging-playbook.md`, Abschnitt "Pre-Flight Quick Checks".
@@ -226,6 +230,9 @@ curl -s http://localhost:8000/hailo/v1/list    # hailo-ollama auf der NPU (AI HA
 - `dtoverlay`-Zeile wirkungslos → der Loader überspringt Fehler **stumm**; `sudo vclog --msg` statt `dmesg`
 - Overlay «tut auf dem Pi 5 nichts» → Plattform `bcm2712` fehlt in der Overlay-Map (z.B. `disable-bt` → `disable-bt-pi5`)
 - Aktivitäts-LED blinkt nicht → beim Booten von NVMe blinkt sie nicht; der Pi 5 hat nur **eine** zweifarbige LED
+- Pi 5 hängt sporadisch beim Booten von NVMe/USB → Bootloader vom **29.11.2026** ist fehlerhaft, ab 2.12.2026 behoben (`configuration.md`)
+- Kiosk startet nicht, Browser fehlt → das Standardabbild enthält seit Ende November 2026 weder Chromium noch Firefox (`os-and-software.md`)
+- Suspend-to-RAM eingeplant → auf dem Pi 5 erst **Vorabversion**, GPIO weckt nicht (`configuration.md`)
 - Neue NVMe wird ignoriert → Bootreihenfolge steht noch auf «SD zuerst» (`raspi-config` → `A4 Boot Order`)
 - Zeilenumbruch in `cmdline.txt` → alles nach der ersten Zeile wird ignoriert, ohne Fehlermeldung
 - Lange `dtoverlay=`-Zeile mit vielen Parametern → **ab 98 Zeichen wird stumm abgeschnitten**; Parameter auf eigene `dtparam=`-Zeilen verteilen
@@ -240,6 +247,7 @@ curl -s http://localhost:8000/hailo/v1/list    # hailo-ollama auf der NPU (AI HA
 - NoIR-Kamera liefert farbstichige Bilder → NoIR-**Tuning-Datei** (`--tuning-file …_noir.json`); `awb_auto_is_greyworld` wirkt auf `rpicam-apps` **nicht**
 - Kamera-Anleitung nennt `raspistill`, `raspivid` oder `import picamera` → veraltet; der Legacy-Stack ist unbenutzbar und kennt Camera Module 3, GS und AI Camera gar nicht
 - Vorschau über `ssh -X` bleibt leer → X-Weiterleitung wird nicht unterstützt (Zero-Copy); `--qt-preview` oder headless mit `-n`
+- Neu gekauftes Camera Module 2 wird nicht erkannt → ab November 2026 Sensor **IMX355** statt IMX219; `full-upgrade`, und kein fest eingetragenes `dtoverlay=imx219` (`camera.md`)
 - `dtoverlay=imx477` bleibt wirkungslos → `camera_auto_detect=0` fehlt
 - Video kostet auf dem Pi 5 unerwartet CPU → dort kodiert **Software**, nicht Hardware; `--low-latency` prüfen
 - `.h264`-Datei spielt in VLC nicht → in einen Container schreiben oder `ffplay` nehmen
@@ -297,7 +305,8 @@ curl -s http://localhost:8000/hailo/v1/list    # hailo-ollama auf der NPU (AI HA
 - 7B-Modell auf der CPU «zu langsam» → unter 3B bleiben und quantisieren; mehr RAM löst es nicht, der Engpass ist die Rechenkapazität
 - Beschleuniger oder Adapter nach `full-upgrade` verschwunden → Kernelmodul passt nicht mehr; Header nachziehen und `dkms autoinstall`
 - Modulbau scheitert direkt nach dem Kernel-Update → das `apt`-Header-Paket zieht erst Wochen später nach
-- 32-Bit-Kernel gebaut, Pi bootet den alten → auf 4er-Modellen braucht es `ARCH=arm` **und** `arm_64bit=0`
+- 32-Bit-Kernel für Pi 4/400/CM4 geplant → **ab Kernel 6.18 nicht mehr unterstützt**, 64-Bit-Build `kernel8` nehmen; davor braucht es `ARCH=arm` **und** `arm_64bit=0`
+- Eigener `kernel8`-Build auf dem Pi 5 startet nicht → die Firmware zieht `kernel_2712.img` vor; `kernel=kernel8.img` setzen
 - Eigener Kernel bootet nicht, System unerreichbar → nie `kernel8.img` überschreiben, sondern `kernel=` in `config.txt` setzen
 - Selbstgebaute Module überschreiben die des Systemkernels → `CONFIG_LOCALVERSION` setzen
 - 32-Bit-DTBs landen nirgends → Pfad hat sich mit Kernel 6.5 nach `arch/arm/boot/dts/broadcom/` verschoben

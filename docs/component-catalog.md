@@ -22,33 +22,42 @@ Empfohlene Komponenten für Raspberry Pi Projekte mit Bezugsquellen (Schweiz/Eur
 
 | Komponente | Spezifikation | Listenpreis (USD) | Preis (CHF) | Bezugsquelle |
 |------------|---------------|-------------------|-------------|--------------|
-| **Raspberry Pi 5 (16 GB)** | BCM2712, 4× A76 @ 2.4 GHz | $120 | ~130 | [pi-shop.ch](https://www.pi-shop.ch/), [pi3g.com](https://pi3g.com/) |
-| **Raspberry Pi 5 (8 GB)** | BCM2712, 4× A76 @ 2.4 GHz | $80 | ~90 | [pi-shop.ch](https://www.pi-shop.ch/), [pi3g.com](https://pi3g.com/) |
-| **Raspberry Pi 5 (4 GB)** | BCM2712, 4× A76 @ 2.4 GHz | $60 | ~70 | [pi-shop.ch](https://www.pi-shop.ch/) |
-| Raspberry Pi 5 (2 GB) | BCM2712, 4× A76 @ 2.4 GHz | $50 | ~60 | [pi-shop.ch](https://www.pi-shop.ch/) |
-| Raspberry Pi 5 (1 GB) | BCM2712, 4× A76 @ 2.4 GHz | k. A. | – | selten im Handel |
-| Raspberry Pi 4 (8 GB) | BCM2711, 4× A72 @ 1.8 GHz | $75 | ~100 | [pi-shop.ch](https://www.pi-shop.ch/) |
-| Raspberry Pi 4 (4 GB) | BCM2711, 4× A72 @ 1.8 GHz | $55 | ~70 | [pi-shop.ch](https://www.pi-shop.ch/) |
+| **Raspberry Pi 5 (16 GB)** | BCM2712, 4× A76 @ 2.4 GHz | **$385** | tagesaktuell | [pi-shop.ch](https://www.pi-shop.ch/), [pi3g.com](https://pi3g.com/) |
+| **Raspberry Pi 5 (8 GB)** | BCM2712, 4× A76 @ 2.4 GHz | $175 | tagesaktuell | [pi-shop.ch](https://www.pi-shop.ch/), [pi3g.com](https://pi3g.com/) |
+| **Raspberry Pi 5 (4 GB)** | BCM2712, 4× A76 @ 2.4 GHz | $110 | tagesaktuell | [pi-shop.ch](https://www.pi-shop.ch/) |
+| Raspberry Pi 5 (2 GB) | BCM2712, 4× A76 @ 2.4 GHz | $77.50 | tagesaktuell | [pi-shop.ch](https://www.pi-shop.ch/) |
+| Raspberry Pi 5 (1 GB) | BCM2712, 4× A76 @ 2.4 GHz | $45 | tagesaktuell | [pi-shop.ch](https://www.pi-shop.ch/) |
+| Raspberry Pi 4 (8 GB) | BCM2711, 4× A72 @ 1.8 GHz | $165 | tagesaktuell | [pi-shop.ch](https://www.pi-shop.ch/) |
+| Raspberry Pi 4 (4 GB) | BCM2711, 4× A72 @ 1.8 GHz | $100 | tagesaktuell | [pi-shop.ch](https://www.pi-shop.ch/) |
+| Raspberry Pi 4 (3 GB) | BCM2711, 4× A72 @ 1.8 GHz | $83.75 | tagesaktuell | [pi-shop.ch](https://www.pi-shop.ch/) |
+| Raspberry Pi 4 (2 GB) | BCM2711, 4× A72 @ 1.8 GHz | $67.50 | tagesaktuell | [pi-shop.ch](https://www.pi-shop.ch/) |
+| Raspberry Pi 4 (1 GB) | BCM2711, 4× A72 @ 1.8 GHz | $35 | tagesaktuell | [pi-shop.ch](https://www.pi-shop.ch/) |
 
 **USD = offizielle Listenpreise der Raspberry Pi Ltd** (Preis der Platine, ohne Netzteil,
-Speicherkarte und Versand). **CHF = Richtwerte für den Schweizer Endkundenhandel** – sie
-liegen wegen Mehrwertsteuer, Zoll und Händlermarge über dem Dollar-Listenpreis und
-schwanken je nach Anbieter und Verfügbarkeit.
+Speicherkarte und Versand), Stand November 2026. **Für die Boards stehen hier bewusst keine
+CHF-Richtwerte:** Nach mehreren speicherbedingten Erhöhungen veralten sie zu schnell –
+Strassenpreis beim Händler nachsehen. Die CHF-Werte der übrigen Tabellen sind Richtwerte.
 
-> ℹ️ **Die 1-GB-Variante des Pi 5 existiert** (Revision 1.1, Revisionscode `a04171`), ist im
-> Endkundenhandel aber praktisch nicht zu bekommen – sie richtet sich an Industriekunden.
-> Für Vorhaben in dieser Klasse ist der **Pi Zero 2 W ($15)** meist die bessere Wahl:
-> verfügbar, günstiger und sparsamer.
+Quellen: Pi 5
+[Product Brief, November 2026](https://pip-assets.raspberrypi.com/categories/892-raspberry-pi-5/documents/RP-008348-DS-10-raspberry-pi-5-product-brief.pdf),
+Pi 4 [Product Brief, April 2026](https://pip-assets.raspberrypi.com/categories/545-raspberry-pi-4-model-b/documents/RP-008344-DS-5-raspberry-pi-4-product-brief.pdf)
+und für die 2-GB-Modelle die [Erhöhung vom 1. Oktober 2026](https://www.raspberrypi.com/news/price-increases-for-2gb-raspberry-pi-4-and-raspberry-pi-5/).
+
+> ℹ️ **Die 1-GB-Variante des Pi 5 ist seit Dezember 2025 für $45 regulär erhältlich**
+> ([Ankündigung](https://www.raspberrypi.com/news/1gb-raspberry-pi-5-now-available-at-45-and-memory-driven-price-rises/)).
+> Für reine Sensorik ohne PCIe-Bedarf bleibt der **Pi Zero 2 W ($15)** günstiger und sparsamer;
+> seine Preisklasse ist von den Erhöhungen ausgenommen.
 >
-> Preise vor der Beschaffung gegen die tagesaktuelle Händlerliste prüfen – die
-> USD-Listenpreise sind stabil, die CHF-Strassenpreise nicht.
+> ⚠️ **Auch die USD-Listenpreise sind nicht mehr stabil.** Vor jeder Beschaffung den
+> aktuellen Product Brief und die Händlerliste prüfen.
 
 **Empfehlung:**
 - **Edge AI / Computer Vision:** Pi 5 4GB oder 8GB + Hailo-8L (das Modell liegt auf der NPU)
 - **Ollama / LLM:** Pi 5 8GB als Minimum, **16GB für 7B/8B-Modelle**
-- **Vision + LLM gleichzeitig:** Pi 5 16GB
+- **LLM als Hauptzweck:** Pi 5 4GB + AI HAT+ 2 ($310) gegen Pi 5 16GB ($385) abwägen (`hailo.md`)
+- **Vision + LLM gleichzeitig auf der CPU:** Pi 5 16GB
 - **Allgemein / Prototyping:** Pi 5 4GB oder Pi 4 4GB
-- **Klassensatz / Bildung:** Pi 5 2GB – deutlich günstiger, für Lehrprojekte ausreichend
+- **Klassensatz / Bildung:** Pi 5 1GB ($45) für Headless und GPIO, 2GB mit Desktop
 
 **Beschaffungsargumente (aus dem Product Brief):**
 - Produktion zugesichert **bis mindestens Januar 2036**
@@ -289,7 +298,7 @@ servo.max()   # 180°
 | **Camera Module 3** | Sony IMX708 | 12 MP, 1080p60 | 75° | ~40 | [pi-shop.ch](https://www.pi-shop.ch/), [pimoroni.com](https://shop.pimoroni.com/) |
 | Camera Module 3 Wide | Sony IMX708 | 12 MP, 1080p60 | 120° | ~50 | [pi-shop.ch](https://www.pi-shop.ch/) |
 | HQ Camera | Sony IMX477 | 12.3 MP, C/CS-Mount | var. | ~70 | [pi-shop.ch](https://www.pi-shop.ch/) |
-| Camera Module 2 | Sony IMX219 | 8 MP, 1080p30 | 62° | ~30 | [pi-shop.ch](https://www.pi-shop.ch/) |
+| Camera Module 2 | Sony IMX219, **ab November 2026 IMX355** (`camera.md`) | 8 MP, 1080p30 | 62° | ~30 | [pi-shop.ch](https://www.pi-shop.ch/) |
 
 ### 🔴 Die Kennzahlen, die die Auswahl wirklich entscheiden
 
@@ -299,7 +308,7 @@ eine Aufgabe **überhaupt** taugt.
 | Kamera | Sensor | Pixelgrösse | Max. Belichtungszeit | Charakter |
 |--------|--------|-------------|----------------------|-----------|
 | Camera Module 1 | OV5647 | 1,4 µm | **6 s** | veraltet |
-| Camera Module 2 | IMX219 | 1,12 µm | **11,76 s** | kleinste Pixel – schwächstes Schwachlicht |
+| Camera Module 2 | IMX219 / IMX355 | 1,12 µm | **11,76 s** | kleinste Pixel – schwächstes Schwachlicht |
 | **Camera Module 3** | IMX708 | 1,4 µm | **112 s** | Allrounder, Autofokus, HDR |
 | **HQ Camera** | IMX477 | 1,55 µm | **670,74 s** | Wechselobjektiv, **Langzeitbelichtung** |
 | **Global Shutter** | IMX296 | **3,45 µm** | **15,5 s** | schnelle Bewegung ohne Verzerrung |
@@ -388,7 +397,7 @@ Line-Pegel, keinen Lautsprecherpegel.
 |------------|-------------|-----------|-------------|--------------|
 | **AI HAT+ 13 TOPS** | 13 TOPS (**Hailo-8L**) | PCIe (Pi 5), Chip aufgelötet | ~70 | [pi-shop.ch](https://www.pi-shop.ch/), [raspberrypi.com](https://www.raspberrypi.com/) |
 | **AI HAT+ 26 TOPS** | 26 TOPS (**Hailo-8**) | PCIe (Pi 5), Chip aufgelötet | ~110 | [raspberrypi.com](https://www.raspberrypi.com/) |
-| **AI HAT+ 2** | GenAI-fähig (**Hailo-10H**) | PCIe (Pi 5) | – | [raspberrypi.com](https://www.raspberrypi.com/) |
+| **AI HAT+ 2** | GenAI-fähig (**Hailo-10H**) | PCIe (Pi 5) | $200 Liste | [raspberrypi.com](https://www.raspberrypi.com/products/ai-hat-plus-2/) |
 | **AI Camera** (IMX500) | Inferenz **im Kameramodul** | CSI – **belegt kein PCIe** | ~70 | [raspberrypi.com](https://www.raspberrypi.com/) |
 | ~~Raspberry Pi AI Kit~~ | 13 TOPS (Hailo-8L, M.2-Modul) | PCIe (Pi 5) | ~70 | 🔴 **Nicht mehr in Produktion** |
 | Coral USB Accelerator | 4 TOPS | USB 3.0 | ~80 | [coral.ai](https://coral.ai/), [mouser.com](https://www.mouser.com/) |
@@ -521,44 +530,49 @@ Hardware. Das beiliegende Kabel verwenden.
 
 Alle vier Kits sind **einheitlich gerechnet**: Netzteil und Boot-Medium sind jeweils
 enthalten – sonst lassen sich die Summen nicht vergleichen und das Budget reisst beim
-Bestellen. Die CHF-Beträge sind die Richtwerte aus den Tabellen oben.
+Bestellen. Die CHF-Beträge sind die Richtwerte aus den Tabellen oben. **Der Pi selbst ist
+nicht eingerechnet**, weil sein Preis stark schwankt – Listenpreis als Anhaltspunkt, den
+tagesaktuellen Händlerpreis einsetzen.
 
 ### KI-Kamera-Projekt
 
 | Position | CHF |
 |----------|-----|
-| Raspberry Pi 5 (8 GB) | 90 |
+| Raspberry Pi 5 (8 GB) | Liste $175 |
 | AI HAT+ 13 TOPS (Hailo-8L) | 70 |
 | Camera Module 3 | 40 |
 | Active Cooler | 8 |
 | 27-W-USB-C-PD-Netzteil | 15 |
 | 64 GB SD-Karte | 15 |
-| **Total** | **~240** |
+| **Total ohne Pi** | **~150** |
 
 ### Ollama-Chatbot
 
 | Position | CHF |
 |----------|-----|
-| Raspberry Pi 5 (8 GB) | 90 |
+| Raspberry Pi 5 (8 GB) | Liste $175 |
 | USB-Mikrofon | 20 |
 | Mini-Lautsprecher + I2S Amp | 17 |
 | Active Cooler | 8 |
 | 27-W-USB-C-PD-Netzteil | 15 |
 | 128 GB SD-Karte | 20 |
-| **Total** | **~170** |
+| **Total ohne Pi** | **~80** |
 
 ### Ollama-Chatbot XL (7B/8B-Modelle)
 
 | Position | CHF |
 |----------|-----|
-| Raspberry Pi 5 (**16 GB**) | 130 |
+| Raspberry Pi 5 (**16 GB**) | Liste $385 |
 | NVMe SSD 256 GB | 60 |
 | M.2 HAT+ (Modellablage, schnelleres Laden) | 15 |
 | USB-Mikrofon | 20 |
 | Mini-Lautsprecher + I2S Amp | 17 |
 | Active Cooler | 8 |
 | 27-W-USB-C-PD-Netzteil | 15 |
-| **Total** | **~265** |
+| **Total ohne Pi** | **~135** |
+
+> 💡 **Vorher gegenrechnen:** Ein 4-GB-Pi 5 mit AI HAT+ 2 kostet laut Liste $310 und damit
+> weniger als der 16-GB-Pi allein. Dann ohne NVMe am PCIe planen.
 
 > Hinweis: M.2 HAT+ und Hailo-8L belegen denselben PCIe-Anschluss – entweder NVMe **oder**
 > NPU, nicht beides.
@@ -567,14 +581,14 @@ Bestellen. Die CHF-Beträge sind die Richtwerte aus den Tabellen oben.
 
 | Position | CHF |
 |----------|-----|
-| Raspberry Pi 4 (4 GB) | 70 |
+| Raspberry Pi 4 (4 GB) | Liste $100 |
 | BME280 (Temperatur/Feuchte/Druck) | 15 |
 | BH1750 (Lux) | 5 |
 | SSD1306 OLED Display | 12 |
 | Passiv-Kühlung (Heatsink-Case) | 15 |
 | 15-W-USB-C-Netzteil (Pi 4) | 12 |
 | 64 GB SD-Karte | 15 |
-| **Total** | **~145** |
+| **Total ohne Pi** | **~75** |
 
 ⚠️ **Aussenaufstellung:** Der Pi 5 ist für **0 °C bis 70 °C Umgebungstemperatur**
 spezifiziert. Für den Winterbetrieb draussen entweder beheiztes Gehäuse, Innenaufstellung

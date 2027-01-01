@@ -103,7 +103,7 @@ Hardware- und Mechanikangaben stammen aus den offiziellen Raspberry-Pi-Dokumente
 
 | Dokument | Nummer |
 |----------|--------|
-| Raspberry Pi 5 Product Brief | RP-008348-DS (April 2026) |
+| Raspberry Pi 5 Product Brief | RP-008348-DS-10 (November 2026) |
 | Raspberry Pi 5 Mechanical Drawing | RP-008347-DS-1 |
 | Raspberry Pi 5 Bumper Mechanical Drawing | RP-006237-DD-1 (Rev. 1) |
 | Raspberry Pi Bumper Product Brief | RP-008144-DS-1 (Oktober 2024) |

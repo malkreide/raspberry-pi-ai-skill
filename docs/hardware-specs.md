@@ -1,6 +1,6 @@
 # Hardware-Spezifikationen – Raspberry Pi 4 & 5
 
-Quelle der Pi-5-Werte: **Raspberry Pi 5 Product Brief, RP-008348-DS (April 2026)**.
+Quelle der Pi-5-Werte: **Raspberry Pi 5 Product Brief, RP-008348-DS-10 (November 2026)**.
 Mechanische Masse, Bohrbild und Gehäusethemen: siehe [`mechanical.md`](mechanical.md).
 
 ## Inhaltsverzeichnis
@@ -703,26 +703,36 @@ if neu and modell == 0x17 and ram >= 4:
 
 ## Modellwahl & Beschaffung
 
-### RAM-Varianten Pi 5 (offizielle Listenpreise, USD)
+### RAM-Varianten Pi 5 (offizielle Listenpreise, USD, Stand November 2026)
 
 | Variante | Listenpreis | Sinnvoll für |
 |----------|-------------|--------------|
-| 1 GB | k. A. | existiert (Rev. 1.1, Code `a04171`), im Handel praktisch nicht erhältlich |
-| 2 GB | $50 | Headless-Sensorik, einzelne Dienste, klassische GPIO-Projekte |
-| 4 GB | $60 | Desktop, Computer Vision mit Hailo-8L |
-| 8 GB | $80 | Ollama bis ~4B, mehrere AI-Prozesse parallel |
-| **16 GB** | $120 | Ollama mit 7B/8B-Modellen, Vision + LLM gleichzeitig |
+| 1 GB | $45 | Headless-Sensorik, einzelne Dienste, Klassensätze ohne Desktop |
+| 2 GB | $77.50 | Headless-Sensorik, einzelne Dienste, klassische GPIO-Projekte |
+| 4 GB | $110 | Desktop, Computer Vision mit Hailo-8L |
+| 8 GB | $175 | Ollama bis ~4B, mehrere AI-Prozesse parallel |
+| **16 GB** | **$385** | Ollama mit 7B/8B-Modellen, Vision + LLM gleichzeitig |
 
-Die 1-GB-Variante ist eine Industrie-Variante und im Handel kaum zu bekommen; praktisch
-beginnt die Auswahl bei 2 GB, darunter ist der Pi Zero 2 W ($15) die realistische Klasse.
+> 🔴 **Der Arbeitsspeicher bestimmt den Preis, nicht mehr das Board.** Wegen gestiegener
+> Speicherkosten hat Raspberry Pi die Preise zwischen Dezember 2025 und November 2026
+> mehrfach erhöht; der 16-GB-Pi 5 kostet das **8,5-Fache** des 1-GB-Modells. Angaben aus
+> älteren Anleitungen ($50/$60/$80/$120) sind unbrauchbar. Die Variante deshalb nach dem
+> **nachgewiesenen** RAM-Bedarf wählen und nicht «zur Sicherheit» eine Stufe höher.
+
+Die 1-GB-Variante ist seit dem 1. Dezember 2025 regulär erhältlich. Quellen:
+[Product Brief RP-008348-DS-10](https://pip-assets.raspberrypi.com/categories/892-raspberry-pi-5/documents/RP-008348-DS-10-raspberry-pi-5-product-brief.pdf),
+[Preiserhöhung 2 GB](https://www.raspberrypi.com/news/price-increases-for-2gb-raspberry-pi-4-and-raspberry-pi-5/) (1.10.2026),
+[Preiserhöhung 16 GB](https://www.raspberrypi.com/news/price-rises-for-some-16gb-raspberry-pi-products/) (2.11.2026).
 Schweizer Endkundenpreise liegen über den USD-Listenpreisen (MwSt., Zoll, Marge) – siehe
 [`component-catalog.md`](component-catalog.md).
 
 **Faustregeln:**
 - **Hailo-8L / Computer Vision:** 4 GB genügen, das Modell liegt auf der NPU.
 - **Ollama:** 8 GB ist das praktikable Minimum, 16 GB öffnet die 7B/8B-Klasse.
-- **Vision + LLM gleichzeitig:** 16 GB, sonst wird geswappt und die Latenz bricht ein.
-- **Bildung / Klassensatz:** 2 GB oder 4 GB – günstiger und für Lehrprojekte ausreichend.
+- **Vision + LLM gleichzeitig auf der CPU:** 16 GB, sonst wird geswappt und die Latenz bricht ein.
+- **LLM als Hauptzweck:** zuerst **4 GB + AI HAT+ 2** rechnen ($110 + $200 = $310) – günstiger
+  als der 16-GB-Pi allein ($385), und die CPU bleibt frei (`hailo.md`). Grenze: ~6 Mrd. Parameter.
+- **Bildung / Klassensatz:** 1 GB für Headless- und GPIO-Projekte, 2 GB oder 4 GB mit Desktop.
 
 ### Langlebigkeit
 

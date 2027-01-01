@@ -473,20 +473,56 @@ Wahl. Versionsstände und Änderungen stehen in
 
 Ein heruntergefahrener Pi 5 zieht weiterhin **1 bis 1,4 W** – über ein Jahr gerechnet
 mehr als 10 kWh, nur um abgeschaltet dazuliegen. Eine Zeile in der EEPROM-Konfiguration
-bringt das auf **etwa 0,01 W**:
+senkt das um über 90 %: **etwa 0,01 W** laut Dokumentation, **0,12 W** in einer Messung von
+Raspberry Pi am USB-C-Kabel (Dezember 2026). Für Batterierechnungen den höheren Wert nehmen
+oder selbst messen:
 
 ```bash
 sudo rpi-eeprom-config -e
 # POWER_OFF_ON_HALT=1
 ```
 
-Das ist der Unterschied zwischen «Faktor 100» und «Netzstecker ziehen». Relevant für
+Relevant für
 Batterie- und Solarbetrieb ebenso wie für Klassensätze, die über die Ferien am Netz bleiben.
 
 ⚠️ **Nebenwirkung:** Im PMIC-Standby sind alle Ausgänge abgeschaltet, die 5 V liegen aber
 weiterhin an – **manche HATs kommen damit nicht zurecht**. Am Pi 5 weckt die Power-Taste
 das Gerät wieder; auf älteren Modellen muss zusätzlich `WAKE_ON_GPIO=0` gesetzt sein, und
 das Aufwecken erfolgt über GPIO3 oder GLOBAL_EN gegen Masse.
+
+### Suspend-to-RAM auf dem Pi 5 (Vorabversion seit Dezember 2026)
+
+| Zustand des Pi 5 | Gemessen | Aufwachen |
+|------------------|----------|-----------|
+| Leerlauf, nur Display | 2,5 W | läuft bereits |
+| `halt`, Werkseinstellung | 1,39 W | voller Bootvorgang |
+| **Suspend-to-RAM** | **0,35 W** (230–370 mW) | wenige Sekunden |
+| `halt` mit `POWER_OFF_ON_HALT=1` | **0,12 W** | voller Bootvorgang |
+
+➜ **Suspend lohnt sich, wenn schnelles Aufwachen zählt** (Kiosk, Anzeige). Für lange Pausen
+mit Batterie bleibt `POWER_OFF_ON_HALT=1` samt RTC-Weckalarm die sparsamere Wahl.
+
+**Voraussetzungen:** Pi 5, 500, 500+ oder CM5, 64-Bit-Trixie, Boot von SD, eMMC oder NVMe (USB-
+und Netzwerk-Boot noch nicht empfohlen).
+
+1. **Bootloader-Wiederherstellungsabbild** mit dem Imager auf eine separate SD-Karte schreiben
+   und einmal davon starten. Ein normales A/B-Update des Bootloaders genügt **nicht**.
+2. `raspi-config` → Advanced Options → Beta Access einschalten
+3. `sudo apt update && sudo apt full-upgrade`, neu starten
+4. `systemctl suspend`
+
+**Weckquellen:** Power-Taste, RTC-Alarm, optional HDMI-CEC oder Hot Plug. ⚠️ **Beliebige GPIOs
+wecken das Gerät nicht** – ein Bewegungsmelder oder Taster am Header scheidet vorerst aus.
+Pi 4 und älter werden nicht unterstützt.
+
+Quellen: [Suspend to RAM](https://www.raspberrypi.com/news/suspend-to-ram-comes-to-raspberry-pi-5/) (7.12.2026),
+[Messungen](https://www.raspberrypi.com/news/reducing-raspberry-pis-carbon-footprint-with-the-right-low-power-modes/) (11.12.2026).
+
+> 🔴 **Pi 5 hängt sporadisch beim Booten von NVMe oder USB?** Der Bootloader vom
+> **29. November 2026** hat genau diesen Fehler, meist nach dem Aus- und Einschalten. Behoben
+> ist er ab **2. Dezember 2026**. Wer über `FREEZE_VERSION` Versionen festhält, darf die
+> Fassung vom 29. November nicht einfrieren.
+> ([Release Notes](https://github.com/raspberrypi/rpi-eeprom/blob/master/firmware-2712/release-notes.md))
 
 > ⚠️ **CM4 und CM4S können den Bootloader nicht automatisch aktualisieren** – ihr Boot-ROM
 > lädt keine `recovery.bin` aus dem eMMC. Dort sind `rpiboot` bzw. `flashrom` nötig.

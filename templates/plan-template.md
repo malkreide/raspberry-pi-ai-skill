@@ -97,14 +97,14 @@ graph TD
 
 | # | Komponente | Spezifikation | Menge | Preis/Stk | Total | Bezugsquelle | Notizen |
 |---|------------|---------------|-------|-----------|-------|--------------|---------|
-| 1 | Raspberry Pi 5 | 8 GB RAM | 1 | 120 CHF | 120 CHF | [pi-shop.ch](https://pi-shop.ch) | - |
-| 2 | AI Kit (Hailo-8L) | 26 TOPS | 1 | 70 CHF | 70 CHF | [pi-shop.ch](https://pi-shop.ch) | Nur Pi 5 |
+| 1 | Raspberry Pi 5 | 8 GB RAM | 1 | [Tagespreis] | [Tagespreis] | [pi-shop.ch](https://pi-shop.ch) | Liste $175 (Nov. 2026), stark schwankend |
+| 2 | AI HAT+ (Hailo-8L) | 13 TOPS | 1 | 70 CHF | 70 CHF | [pi-shop.ch](https://pi-shop.ch) | Nur Pi 5 |
 | 3 | Camera Module 3 | 12 MP, Autofokus | 1 | 40 CHF | 40 CHF | [pi-shop.ch](https://pi-shop.ch) | Mini-CSI |
 | 4 | Active Cooler | PWM, Official | 1 | 8 CHF | 8 CHF | [pi-shop.ch](https://pi-shop.ch) | Obligatorisch |
 | 5 | USB-C PD PSU | 27W, 5.1V/5A | 1 | 15 CHF | 15 CHF | [pi-shop.ch](https://pi-shop.ch) | - |
 | 6 | SD-Karte | SanDisk 64GB A2 | 1 | 15 CHF | 15 CHF | [digitec.ch](https://digitec.ch) | - |
 | ... | ... | ... | ... | ... | ... | ... | ... |
-| **TOTAL** | | | | | **268 CHF** | | |
+| **TOTAL** | | | | | **148 CHF + Pi** | | |
 
 **Optionale Komponenten:**
 - [z.B. Wetterschutz-Gehäuse: 30 CHF]
@@ -703,7 +703,7 @@ vogel-kamera/
 
 ### Software-Tutorials
 - [Picamera2 Manual](https://datasheets.raspberrypi.com/camera/picamera2-manual.pdf)
-- [Hailo Quickstart](https://github.com/hailo-ai/hailo-rpi5-examples)
+- [Hailo-Beispiele](https://github.com/hailo-ai/hailo-apps)
 - [Systemd Service Guide](https://www.freedesktop.org/software/systemd/man/systemd.service.html)
 
 ### Community

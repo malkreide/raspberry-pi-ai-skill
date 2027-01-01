@@ -4,7 +4,7 @@ Grundlage dieser Referenz sind die offiziellen Raspberry-Pi-Dokumente:
 
 | Dokument | Nummer | Inhalt |
 |----------|--------|--------|
-| Raspberry Pi 5 Product Brief | RP-008348-DS (April 2026) | Spezifikation, Umgebungsbedingungen, Sicherheitshinweise |
+| Raspberry Pi 5 Product Brief | RP-008348-DS-10 (November 2026) | Spezifikation, Umgebungsbedingungen, Sicherheitshinweise |
 | Raspberry Pi 5 Mechanical Drawing | RP-008347-DS-1 | Platinenmasse, Bohrbild, Steckerpositionen, Höhenprofil |
 | Raspberry Pi 5 Bumper Mechanical Drawing | RP-006237-DD-1 (Rev. 1, 28.06.2024) | Offizieller Bumper (Unterschale), Teil RP-006236-DD-1 |
 | Raspberry Pi Case for Raspberry Pi 5 | RP-008159-DS-1 (April 2024) | Offizielles Gehäuse mit Aktivlüfter |

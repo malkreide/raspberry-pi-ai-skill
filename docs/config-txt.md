@@ -250,7 +250,7 @@ im EEPROM des jeweiligen Geräts, nicht auf der Karte – Karten bleiben tauschb
 | Modelle | Kernel |
 |---------|--------|
 | **Pi 5, 500, 500+, CM5** | **`kernel_2712.img`** – enthält Pi-5-Optimierungen (u.a. 16K Page Size); fehlt sie, wird `kernel8.img` genommen |
-| Pi 4, 400, CM4 | `kernel8.img` (bzw. `kernel7l.img` bei `arm_64bit=0`) |
+| Pi 4, 400, CM4 | `kernel8.img` (bzw. `kernel7l.img` bei `arm_64bit=0`, **nur Kernel vor 6.18**) |
 | Pi 2/3, Zero 2 W, CM3/3+ | `kernel7.img` |
 | Pi 1, Zero, CM1 | `kernel.img` |
 
@@ -326,6 +326,12 @@ boot_partition=3
 > Reboot. Ein Update-Dienst darf danach nicht mehr in die «aktuelle» Partition schreiben –
 > er würde die gerade freigegebene Version überschreiben.
 
+> ➜ **Fertige Umsetzung statt Eigenbau:** Raspberry Pi Connect kann A/B-Updates aus der Ferne
+> verteilen (ab Pi 4). Das Abbild dazu entsteht mit `rpi-image-gen`, das Gerät muss **einmal
+> vor Ort** neu beschrieben werden – eine bestehende Standardinstallation lässt sich nicht
+> umstellen. Connect-**Skript**-Updates laufen ohne Umbau, haben aber **keinen** Rückfall
+> ([Doku](https://www.raspberrypi.com/documentation/services/connect.html)).
+
 **Passende Root-Dateisysteme wählen:**
 
 ```ini
@@ -338,8 +344,9 @@ cmdline=cmdline_rootfs_b.txt
 ```
 
 **Verwandt:** `boot_ramdisk=1` lädt ein `boot.img` (bzw. `tryboot.img`) als
-RAM-Dateisystem, aus dem anschliessend gelesen wird – **maximal 96 MB**, Format: eine
-schlichte FAT32-Partition ohne MBR. Der Speicher wird vor dem Start des OS wieder
+RAM-Dateisystem, aus dem anschliessend gelesen wird – **maximal 180 MB ab Pi 4, 128 MB auf
+älteren Modellen** (bei wenig RAM deutlich kleiner, z.B. 32 MB), Format: eine schlichte
+FAT32-Partition ohne MBR. Der Speicher wird vor dem Start des OS wieder
 freigegeben. Primär für Secure Boot gedacht, aber auch bei Netzwerk- und RPIBOOT-Aufbauten
 nützlich.
 
@@ -861,8 +868,8 @@ Seriennummernfilter sogar aus einer gemeinsamen `config.txt` heraus.
 RPIBOOT beim Beschreiben des EEPROM.
 
 > 🔴 **Für dieses Skill nicht relevant und ausdrücklich nicht empfohlen:** Die
-> Dokumentation nennt Secure Boot für **Buildroot-basierte** Images gedacht; der Einsatz
-> mit Raspberry Pi OS wird **weder empfohlen noch unterstützt**. `program_jtag_lock`
+> Dokumentation sieht Secure Boot für **eigene Images** vor, etwa aus `rpi-image-gen` oder
+> Buildroot; der Einsatz mit Raspberry Pi OS wird **nicht empfohlen**. `program_jtag_lock`
 > verhindert zudem jede spätere Fehleranalyse über JTAG.
 
 ---

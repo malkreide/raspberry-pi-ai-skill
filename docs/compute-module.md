@@ -289,13 +289,17 @@ Fehlschläge.
 
 ### I2C-Zuordnung
 
-Die Treiber erwarten **CAM1 auf `i2c-10`** und **CAM0 auf `i2c-0`**. Welche GPIOs das sind,
-hängt vom Board ab:
+Welcher Bus und welche GPIOs zu welchem Anschluss gehören, hängt vom Board ab:
 
-| IO-Board | `i2c-10` | `i2c-0` |
+| IO-Board | CAM1 (CM5IO: CAM/DISP1) | CAM0 (CM5IO: CAM/DISP0) |
 |----------|----------|---------|
-| CM4IO | GPIO 44, 45 | GPIO 0, 1 |
-| **CMIO3** (CM1, CM3, CM3+, CM4S) | GPIO 0, 1 | GPIO 28, 29 |
+| **CM5IO** | `i2c-0`: GPIO 0, 1 (über `J6`) | `i2c-10`: GPIO 38, 39 |
+| CM4IO | `i2c-10`: GPIO 44, 45 | `i2c-0`: GPIO 0, 1 |
+| **CMIO, CMIO3** (CM1, CM3, CM3+, CM4S) | `i2c-10`: GPIO 0, 1 | `i2c-0`: GPIO 28, 29 |
+
+⚠️ **Beim CM5 sind die Busse gegenüber dem CM4 vertauscht.** Wer `i2cdetect` oder eigene
+Overlays vom CM4 übernimmt, sucht die Kamera am falschen Bus. `cm-swap-i2c0` braucht das CM5
+**nicht** – dort hat jeder Anschluss einen eigenen I²C-Controller.
 
 ➜ **Die Zuordnung ist zwischen den Board-Generationen vertauscht.** Auf dem CMIO3 braucht
 es deshalb:
@@ -322,10 +326,11 @@ Danach den Treiber **von Hand** benennen:
 | Kamera | Overlay |
 |--------|---------|
 | v1 | `dtoverlay=ov5647` |
-| v2 | `dtoverlay=imx219` |
+| v2 | `dtoverlay=imx219`, ab Fertigung November 2026 `dtoverlay=imx355` (`camera.md`) |
 | v3 | `dtoverlay=imx708` |
 | HQ | `dtoverlay=imx477` |
 | GS | `dtoverlay=imx296` |
+| AI Camera | `dtoverlay=imx500` |
 
 Für die zweite Kamera dasselbe Overlay mit dem Zusatz `,cam0` – etwa
 `dtoverlay=imx708,cam0`.
@@ -357,6 +362,8 @@ rpicam-hello --list-cameras
 | **CM5IO-Gehäuse** | Zweiteilig, Blech, ca. 170 × 94 × 28 mm, ~350 g, Lüfter vormontiert |
 | **Antenne (CM4/CM5)** | Dual-Band, U.FL auf SMA, Kabel ~205 mm, Antenne ~108,5 mm |
 | **CM5-Kühler** | Passiv, Alu mit Silikonpad, ca. 41 × 56 × 12,7 mm |
+| **Smart Display Module** ($30, ab Sept. 2026) | Trägerboard nach Intel-SDM-Spezifikation (SDM-L) für professionelle Displays, M.2 M Key bis 2280. Kein DisplayPort, PCIe oder Ethernet über den SDM-Stecker; Ethernet liegt an einer eigenen RJ45-Buchse ([Doku](https://www.raspberrypi.com/documentation/accessories/smart-display-module.html)) |
+| **CM5 Programming Jig** (ab Aug. 2026) | Programmierstation für die Serie, ein CM5 aufs Mal, mit `rpi-sb-provisioner` ([Doku](https://www.raspberrypi.com/documentation/accessories/cm5-programming-jig.html)) |
 
 ⚠️ **Beim Gehäuse gibt es zwei Fassungen.** In **Version 1** sitzt der Lüfter näher an der
 Längskante – dort passen **Lüfter und Kühler nicht gleichzeitig hinein**, der Lüfter muss
